@@ -134,10 +134,13 @@
                 <version>1.20</version>
             </dependency>
 
+            <!-- Keep the relocated Jackson modules aligned, including Hadoop's transitive dependencies. -->
             <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
                 <version>${jackson.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
         </dependencies>
     </dependencyManagement>
