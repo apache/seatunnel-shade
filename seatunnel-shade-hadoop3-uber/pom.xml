@@ -23,7 +23,7 @@
     <parent>
         <groupId>org.apache.seatunnel</groupId>
         <artifactId>seatunnel-shade</artifactId>
-        <version>3.0.0</version>
+        <version>3.0.2-SNAPSHOT</version>
     </parent>
 
     <artifactId>seatunnel-shade-hadoop3-uber</artifactId>
@@ -31,8 +31,11 @@
     <name>SeaTunnel : Shade : Hadoop3 Uber</name>
 
     <properties>
-        <hadoop.azure.version>3.2.0</hadoop.azure.version>
-        <seatunnel.shade.version>3.0.1</seatunnel.shade.version>
+        <!--
+            Override hadoop3.version locally for incremental releases (see README.md).
+            Keep this version in sync with seatunnel-shade-hadoop-aws.
+        -->
+        <hadoop3.version>3.4.3</hadoop3.version>
     </properties>
 
     <dependencyManagement>
@@ -51,11 +54,34 @@
             <groupId>org.apache.hadoop</groupId>
             <artifactId>hadoop-client</artifactId>
             <version>${hadoop3.version}</version>
+            <exclusions>
+                <!--
+                    Hadoop's own "No slf4j backends for downstream clients" exclusion list in
+                    hadoop-client still names only slf4j-log4j12; it was never updated after
+                    HADOOP-18088 switched the backend to slf4j-reload4j in 3.3.3+. This project
+                    manages no SLF4J binding of its own, so without these the binding would be
+                    pulled in and packaged. The jar-level org/slf4j/impl/** filter below is the
+                    second half of the same guard.
+                -->
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-reload4j</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-log4j12</artifactId>
+                </exclusion>
+                <!-- The SeaTunnel runtime supplies its Log4j 2 bridge for direct Log4j 1 API calls. -->
+                <exclusion>
+                    <groupId>ch.qos.reload4j</groupId>
+                    <artifactId>reload4j</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.apache.hadoop</groupId>
             <artifactId>hadoop-azure</artifactId>
-            <version>${hadoop.azure.version}</version>
+            <version>${hadoop3.version}</version>
             <exclusions>
                 <exclusion>
                     <groupId>com.microsoft.azure</groupId>
@@ -78,10 +104,10 @@
                 <executions>
                     <execution>
                         <id>shade-seatunnel</id>
-                        <phase>package</phase>
                         <goals>
                             <goal>shade</goal>
                         </goals>
+                        <phase>package</phase>
                         <configuration>
                             <createSourcesJar>true</createSourcesJar>
                             <shadeSourcesContent>true</shadeSourcesContent>
@@ -92,6 +118,10 @@
                                     <artifact>org.apache.hadoop:hadoop-azure</artifact>
                                     <includes>
                                         <include>org/apache/hadoop/fs/azurebfs/**</include>
+                                        <include>META-INF/LICENSE.txt</include>
+                                        <include>META-INF/NOTICE.txt</include>
+                                        <!-- This upstream descriptor contains only ABFS and ABFSS providers. -->
+                                        <include>META-INF/services/org.apache.hadoop.security.token.DtFetcher</include>
                                     </includes>
                                 </filter>
                                 <filter>
@@ -101,6 +131,30 @@
                                         <exclude>META-INF/*.DSA</exclude>
                                         <exclude>META-INF/*.RSA</exclude>
                                         <exclude>META-INF/versions/21/**</exclude>
+                                        <!--
+                                            DO NOT REMOVE. Keeps this jar free of any SLF4J binding,
+                                            so seatunnel-starter.jar's log4j2 binding stays the only
+                                            one on the runtime classpath.
+
+                                            Hadoop 3.3.3+ pulls org.slf4j:slf4j-reload4j
+                                            (org/slf4j/impl/**) through hadoop-common. Were that
+                                            packaged here, SLF4J would bind to log4j 1.x instead of
+                                            log4j2. Nothing configures log4j 1.x, so its root logger
+                                            stays at the default DEBUG level; Parquet then wraps its
+                                            record consumer in RecordConsumerLoggingWrapper - it does
+                                            that only when isDebugEnabled() - and logs once per field
+                                            per row through Category.callAppenders, which takes a
+                                            monitor on every Category up to the shared root. Every
+                                            Parquet writer thread in the JVM serialises on it, even
+                                            with no appender attached.
+
+                                            Only the binding is excluded, never the SLF4J API: this
+                                            pattern must stay org/slf4j/impl/**, not org/slf4j/**.
+                                            Filtered by class path as well as by the hadoop-client
+                                            exclusions above, so a binding reaching this jar through
+                                            some other dependency is still dropped.
+                                        -->
+                                        <exclude>org/slf4j/impl/**</exclude>
                                     </excludes>
                                 </filter>
                             </filters>
@@ -127,9 +181,6 @@
                                     <shadedPattern>${seatunnel.shade.package}.hadoop.com.fasterxml.jackson</shadedPattern>
                                 </relocation>
                             </relocations>
-                            <transformers>
-                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
-                            </transformers>
                         </configuration>
                     </execution>
                 </executions>
