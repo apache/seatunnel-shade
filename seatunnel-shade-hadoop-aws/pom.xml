@@ -23,8 +23,12 @@
     <parent>
         <groupId>org.apache.seatunnel</groupId>
         <artifactId>seatunnel-shade</artifactId>
-        <version>3.0.0</version>
+        <version>3.0.2-SNAPSHOT</version>
     </parent>
+
+    <artifactId>seatunnel-shade-hadoop-aws</artifactId>
+    <version>${hadoop-aws.version}-${seatunnel.shade.version}</version>
+    <name>SeaTunnel : Shade : Hadoop : AWS</name>
 
     <properties>
         <!--
@@ -37,16 +41,10 @@
             SemaphoredDelegatingExecutor.<init> in S3AFileSystem.create(), whose guava-typed
             constructor was removed.
 
-            Declared here rather than in the parent because the parent pom is already published at
-            3.0.0 and its properties are frozen - see "Incremental release" in README.md. The
-            artifact version therefore resolves to 3.4.3-3.0.0.
+            Override hadoop-aws.version locally for incremental releases (see README.md).
         -->
         <hadoop-aws.version>3.4.3</hadoop-aws.version>
     </properties>
-
-    <artifactId>seatunnel-shade-hadoop-aws</artifactId>
-    <version>${hadoop-aws.version}-${seatunnel.shade.version}</version>
-    <name>SeaTunnel : Shade : Hadoop : AWS</name>
 
     <dependencies>
         <dependency>
@@ -64,10 +62,10 @@
                 <executions>
                     <execution>
                         <id>shade-seatunnel</id>
-                        <phase>package</phase>
                         <goals>
                             <goal>shade</goal>
                         </goals>
+                        <phase>package</phase>
                         <configuration>
                             <createSourcesJar>true</createSourcesJar>
                             <shadeSourcesContent>true</shadeSourcesContent>

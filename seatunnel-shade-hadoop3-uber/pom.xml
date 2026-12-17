@@ -23,22 +23,20 @@
     <parent>
         <groupId>org.apache.seatunnel</groupId>
         <artifactId>seatunnel-shade</artifactId>
-        <version>3.0.0</version>
+        <version>3.0.2-SNAPSHOT</version>
     </parent>
-
-    <properties>
-        <!--
-            Overrides the parent's hadoop3.version for this module only. The parent pom is already
-            published at 3.0.0 and its properties are frozen, so an incremental release has to
-            declare the new library version here - see "Incremental release" in README.md. The
-            artifact version therefore resolves to 3.4.3-3.0.0.
-        -->
-        <hadoop3.version>3.4.3</hadoop3.version>
-    </properties>
 
     <artifactId>seatunnel-shade-hadoop3-uber</artifactId>
     <version>${hadoop3.version}-${seatunnel.shade.version}</version>
     <name>SeaTunnel : Shade : Hadoop3 Uber</name>
+
+    <properties>
+        <!--
+            Override hadoop3.version locally for incremental releases (see README.md).
+            Keep this version in sync with seatunnel-shade-hadoop-aws.
+        -->
+        <hadoop3.version>3.4.3</hadoop3.version>
+    </properties>
 
     <dependencyManagement>
         <dependencies>
@@ -86,10 +84,10 @@
                 <executions>
                     <execution>
                         <id>shade-seatunnel</id>
-                        <phase>package</phase>
                         <goals>
                             <goal>shade</goal>
                         </goals>
+                        <phase>package</phase>
                         <configuration>
                             <createSourcesJar>true</createSourcesJar>
                             <shadeSourcesContent>true</shadeSourcesContent>
