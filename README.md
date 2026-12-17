@@ -30,6 +30,7 @@ Release and consumer examples below use the published 3.0.1 baseline.
 
 Builds from `main` use the `3.0.2-SNAPSHOT` shade suffix, for example `5.1.7-3.0.2-SNAPSHOT` for Hazelcast.
 The snapshot builds of `seatunnel-shade-hadoop3-uber` and `seatunnel-shade-hadoop-aws` both use Hadoop 3.4.3 (`3.4.3-3.0.2-SNAPSHOT`).
+For Hadoop logging, SeaTunnel supplies its Log4j 2 SLF4J binding and Log4j 1.2 API bridge at runtime. Standalone consumers must supply a compatible logging setup.
 
 ```bash
 # Full build (skip tests, skip RAT license check)
