@@ -202,6 +202,15 @@
                                 </filter>
                             </filters>
                             <relocations>
+                                <!-- Hadoop Uber supplies both Commons libraries under its relocated names. -->
+                                <relocation>
+                                    <pattern>org.apache.commons.io</pattern>
+                                    <shadedPattern>shade.org.apache.commons.io</shadedPattern>
+                                </relocation>
+                                <relocation>
+                                    <pattern>org.apache.commons.lang3</pattern>
+                                    <shadedPattern>shade.org.apache.commons.lang3</shadedPattern>
+                                </relocation>
                                 <relocation>
                                     <pattern>com.google.common</pattern>
                                     <shadedPattern>${seatunnel.shade.package}.com.google.common</shadedPattern>
