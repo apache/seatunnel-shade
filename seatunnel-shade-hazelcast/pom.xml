@@ -32,6 +32,10 @@
     <packaging>jar</packaging>
     <name>SeaTunnel : Shade : Hazelcast</name>
 
+    <properties>
+        <hazelcast.version>5.3.5</hazelcast.version>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>com.hazelcast</groupId>
@@ -55,10 +59,10 @@
                 <executions>
                     <execution>
                         <id>unpack-hazelcast-json-metadata</id>
-                        <phase>generate-resources</phase>
                         <goals>
                             <goal>unpack-dependencies</goal>
                         </goals>
+                        <phase>generate-resources</phase>
                         <configuration>
                             <skip>false</skip>
                             <includeGroupIds>com.hazelcast</includeGroupIds>
@@ -75,10 +79,10 @@
                 <executions>
                     <execution>
                         <id>attach-sources</id>
-                        <phase>prepare-package</phase>
                         <goals>
                             <goal>jar-no-fork</goal>
                         </goals>
+                        <phase>prepare-package</phase>
                     </execution>
                 </executions>
             </plugin>
@@ -86,7 +90,8 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
                 <configuration>
-                    <minimizeJar>true</minimizeJar>
+                    <!-- Keep serializer factories and other providers loaded through META-INF/services. -->
+                    <minimizeJar>false</minimizeJar>
                     <createSourcesJar>true</createSourcesJar>
                     <shadeSourcesContent>true</shadeSourcesContent>
                     <shadedArtifactAttached>false</shadedArtifactAttached>
