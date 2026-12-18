@@ -33,7 +33,7 @@
     <name>SeaTunnel : Shade : Hazelcast</name>
 
     <properties>
-        <hazelcast.version>5.3.5</hazelcast.version>
+        <hazelcast.version>5.7.0</hazelcast.version>
     </properties>
 
     <dependencies>
