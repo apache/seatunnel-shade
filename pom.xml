@@ -89,7 +89,7 @@
         <maven-scm-provider-jgit.version>1.9.5</maven-scm-provider-jgit.version>
         <seatunnel.shade.package>org.apache.seatunnel.shade</seatunnel.shade.package>
         <seatunnel.shade.version>3.0.2-SNAPSHOT</seatunnel.shade.version>
-        <jackson.version>2.15.4</jackson.version>
+        <jackson.version>2.18.11</jackson.version>
         <arrow.version>15.0.1</arrow.version>
         <enableSourceJarCreation>true</enableSourceJarCreation>
         <!--  SeaTunnel Engine use     -->
@@ -134,10 +134,13 @@
                 <version>1.20</version>
             </dependency>
 
+            <!-- Keep the relocated Jackson modules aligned, including Hadoop's transitive dependencies. -->
             <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
                 <version>${jackson.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
         </dependencies>
     </dependencyManagement>
