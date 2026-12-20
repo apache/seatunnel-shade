@@ -26,9 +26,12 @@ Release and consumer examples below use the published 3.0.1 baseline.
 | `seatunnel-shade-calcite`        | Apache Calcite | 1.38.0 |
 | `seatunnel-shade-jackson-yaml`   | Jackson | 2.15.4 |
 
+The snapshot build of `seatunnel-shade-jetty` uses Jetty 9.4.58.v20250814 (`9.4.58.v20250814-3.0.2-SNAPSHOT`).
+
 ## Build
 
-Builds from `main` use the `3.0.2-SNAPSHOT` shade suffix, for example `5.1.7-3.0.2-SNAPSHOT` for Hazelcast.
+Builds from `main` use the `3.0.2-SNAPSHOT` shade suffix.
+With this update, the snapshot build of `seatunnel-shade-hazelcast` uses Hazelcast 5.3.5 (`5.3.5-3.0.2-SNAPSHOT`). Use Java 11 or later for the Hazelcast 5.3 runtime.
 
 ```bash
 # Full build (skip tests, skip RAT license check)

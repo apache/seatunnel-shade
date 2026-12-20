@@ -13,10 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
-Hazelcast 5.1.7 third-party dependencies
+Hazelcast 5.3.5 third-party dependencies
 
 This inventory follows META-INF/THIRD-PARTY.txt in
-com.hazelcast:hazelcast:5.1.7. It lists the licenses that apply to
+com.hazelcast:hazelcast:5.3.5. It lists the licenses that apply to
 the bundled dependencies. The JSON-java attribution uses its Maven
 coordinate and the license of the bundled release.
 
@@ -27,14 +27,16 @@ Apache License, Version 2.0 (see META-INF/LICENSE)
   Jackson-core:2.15.2
   jackson-jr-annotation-support:2.15.2
   jackson-jr-objects:2.15.2
-  everit-json-schema:1.14.2
-  Objenesis:3.2
-  SnakeYAML Engine:2.3
+  everit-json-schema:1.14.3
+  HikariCP:4.0.3
+  Java Concurrency Tools Core Library:4.0.1
+  Objenesis:3.3
+  SnakeYAML Engine:2.6
 MIT License (see the ClassGraph license below)
-  ClassGraph:4.8.139
+  ClassGraph:4.8.158
 Public Domain
-  JSON-java (org.json:json:20230227)
-  https://github.com/stleary/JSON-java/blob/20230227/LICENSE
+  JSON-java (org.json:json:20231013)
+  https://github.com/stleary/JSON-java/blob/20231013/LICENSE
   Public Domain.
 
 ClassGraph license
