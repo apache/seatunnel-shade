@@ -30,7 +30,7 @@
 
     <groupId>org.apache.seatunnel</groupId>
     <artifactId>seatunnel-shade</artifactId>
-    <version>3.0.2-SNAPSHOT</version>
+    <version>3.0.2</version>
     <packaging>pom</packaging>
     <name>SeaTunnel : Shade :</name>
 
@@ -88,17 +88,17 @@
         <maven-dependency-plugin.version>3.1.1</maven-dependency-plugin.version>
         <maven-scm-provider-jgit.version>1.9.5</maven-scm-provider-jgit.version>
         <seatunnel.shade.package>org.apache.seatunnel.shade</seatunnel.shade.package>
-        <seatunnel.shade.version>3.0.2-SNAPSHOT</seatunnel.shade.version>
+        <seatunnel.shade.version>3.0.2</seatunnel.shade.version>
         <jackson.version>2.18.11</jackson.version>
         <arrow.version>15.0.1</arrow.version>
         <enableSourceJarCreation>true</enableSourceJarCreation>
         <!--  SeaTunnel Engine use     -->
-        <hazelcast.version>5.1.7</hazelcast.version>
-        <hadoop-aws.version>3.1.4</hadoop-aws.version>
-        <hadoop3.version>3.1.4</hadoop3.version>
+        <hazelcast.version>5.3.5</hazelcast.version>
+        <hadoop-aws.version>3.4.3</hadoop-aws.version>
+        <hadoop3.version>3.4.3</hadoop3.version>
         <guava.version>27.0-jre</guava.version>
         <hikari.version>4.0.3</hikari.version>
-        <jetty.version>9.4.56.v20240826</jetty.version>
+        <jetty.version>9.4.58.v20250814</jetty.version>
         <thrift-service.version>1.0.0</thrift-service.version>
         <janino.verion>3.1.12</janino.verion>
         <scala.version>2.12.15</scala.version>

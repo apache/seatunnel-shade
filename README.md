@@ -4,34 +4,30 @@ Apache SeaTunnel Shade — shaded (relocated) JARs of third-party libraries for 
 
 Each module wraps a single third-party library, relocating its packages under `org.apache.seatunnel.shade.*` to avoid classpath conflicts when SeaTunnel itself depends on different versions of the same libraries.
 
-The latest release is **3.0.1** (`v3.0.1`). The `main` branch builds **3.0.2-SNAPSHOT**.
-Release and consumer examples below use the published 3.0.1 baseline.
+This source tree targets **3.0.2**. See the [release notes](RELEASE_NOTES.txt) for the changes since 3.0.1.
 
 ## Modules
 
-| Module                           | Library | Library version in 3.0.1 |
+| Module                           | Library | Library version in 3.0.2 |
 |----------------------------------|---------|---------|
-| `seatunnel-shade-hazelcast`      | Hazelcast | 5.1.7 |
-| `seatunnel-shade-hadoop3-uber`   | Hadoop Client | 3.1.4 |
-| `seatunnel-shade-jackson`        | Jackson | 2.15.4 |
+| `seatunnel-shade-hazelcast`      | Hazelcast | 5.3.5 |
+| `seatunnel-shade-hadoop3-uber`   | Hadoop Client | 3.4.3 |
+| `seatunnel-shade-jackson`        | Jackson | 2.18.11 |
 | `seatunnel-shade-guava`          | Guava | 27.0-jre |
-| `seatunnel-shade-hadoop-aws`     | Hadoop AWS | 3.1.4 |
+| `seatunnel-shade-hadoop-aws`     | Hadoop AWS | 3.4.3 |
 | `seatunnel-shade-arrow`          | Apache Arrow | 15.0.1 |
 | `seatunnel-shade-hikari`         | HikariCP | 4.0.3 |
 | `seatunnel-shade-thrift-service` | Apache Doris Thrift | 1.0.0 |
 | `seatunnel-shade-janino`         | Janino | 3.1.12 |
 | `seatunnel-shade-scala-compiler` | Scala Compiler | 2.12.15 |
-| `seatunnel-shade-jetty`          | Jetty | 9.4.56.v20240826 |
+| `seatunnel-shade-jetty`          | Jetty | 9.4.58.v20250814 |
 | `seatunnel-shade-commons-lang3`  | Commons Lang3 | 3.18.0 |
 | `seatunnel-shade-calcite`        | Apache Calcite | 1.38.0 |
-| `seatunnel-shade-jackson-yaml`   | Jackson | 2.15.4 |
-
-The snapshot build of `seatunnel-shade-jetty` uses Jetty 9.4.58.v20250814 (`9.4.58.v20250814-3.0.2-SNAPSHOT`).
+| `seatunnel-shade-jackson-yaml`   | Jackson | 2.18.11 |
 
 ## Build
 
-Builds from `main` use the `3.0.2-SNAPSHOT` shade suffix.
-With this update, the snapshot build of `seatunnel-shade-hazelcast` uses Hazelcast 5.3.5 (`5.3.5-3.0.2-SNAPSHOT`). Use Java 11 or later for the Hazelcast 5.3 runtime.
+Use Java 11 or later for the Hazelcast 5.3 runtime.
 
 ```bash
 # Full build (skip tests, skip RAT license check)
@@ -47,7 +43,7 @@ mvn -B -DskipTests -pl seatunnel-shade-guava -am clean install
 mvn -B -DskipTests -pl seatunnel-shade-guava clean install
 ```
 
-The snapshot builds of `seatunnel-shade-hadoop3-uber` and `seatunnel-shade-hadoop-aws` both use Hadoop 3.4.3 (`3.4.3-3.0.2-SNAPSHOT`).
+The builds of `seatunnel-shade-hadoop3-uber` and `seatunnel-shade-hadoop-aws` both use Hadoop 3.4.3 (`3.4.3-3.0.2`).
 For Hadoop logging, SeaTunnel supplies its Log4j 2 SLF4J binding and Log4j 1.2 API bridge at runtime. Standalone consumers must supply a compatible logging setup.
 
 ## Release
@@ -56,7 +52,7 @@ For Hadoop logging, SeaTunnel supplies its Log4j 2 SLF4J binding and Log4j 1.2 A
 
 Deploy all modules from a prepared release checkout. Set both the root POM version and
 `seatunnel.shade.version`, together with every child POM's parent version, to the release
-version before deploying. For 3.0.1, all three use `3.0.1`.
+version before deploying. For 3.0.2, all three use `3.0.2`.
 
 ```bash
 mvn -B -DskipTests -Drat.skip=true clean deploy
@@ -84,7 +80,7 @@ mvn -B -DskipTests -Drat.skip=true \
 
 **Key points**:
 
-- **Full release (all modules)**: Set `seatunnel.shade.version` in root `pom.xml` and use `${library.version}-${seatunnel.shade.version}` for all module versions. Root POM `<version>` and every child POM's parent version must be the actual release version (e.g. `3.0.1`, not `${revision}`).
+- **Full release (all modules)**: Set `seatunnel.shade.version` in root `pom.xml` and use `${library.version}-${seatunnel.shade.version}` for all module versions. Root POM `<version>` and every child POM's parent version must be the actual release version (e.g. `3.0.2`, not `${revision}`).
 - **Incremental release (partial modules)**: After the parent POM is released, its `<properties>` cannot be updated in a new release. Override the library version in the child module's own `<properties>` block, then use the same `${lib.version}-${seatunnel.shade.version}` expression — it will resolve to the child's property value, not the parent's. The version string must differ from already-published artifacts to avoid a Nexus 400 conflict.
 - **For a partial release**, run `mvn clean deploy` with `-pl` — unchanged modules must not be redeployed, or Nexus will reject them with a 400 error.
 - If only the shade plugin configuration changed (not the library version), you must bump the version manually before deploying.
@@ -134,11 +130,11 @@ mvn -B -DskipTests -Drat.skip=true -pl seatunnel-shade-hazelcast clean deploy
 ### Tagging
 
 ```bash
-git tag v3.0.1
-git push origin v3.0.1
+git tag v3.0.2
+git push origin v3.0.2
 ```
 
-`v3.0.1` is the existing release tag; use a new tag for the next release.
+Use a new tag for every release. Do not move existing release tags.
 
 ## Adding a new module
 
@@ -152,7 +148,7 @@ git push origin v3.0.1
     <parent>
         <groupId>org.apache.seatunnel</groupId>
         <artifactId>seatunnel-shade</artifactId>
-        <version>3.0.2-SNAPSHOT</version>
+        <version>3.0.2</version>
     </parent>
 
     <artifactId>seatunnel-shade-xxx</artifactId>
@@ -220,17 +216,17 @@ In SeaTunnel's root `pom.xml`, each shade module has a corresponding version pro
 
 ```xml
 <properties>
-    <seatunnel.shade.version>3.0.1</seatunnel.shade.version>
-    <seatunnel.shade.hazelcast.version>5.1.7</seatunnel.shade.hazelcast.version>
+    <seatunnel.shade.version>3.0.2</seatunnel.shade.version>
+    <seatunnel.shade.hazelcast.version>5.3.5</seatunnel.shade.hazelcast.version>
     <seatunnel.shade.guava.version>27.0-jre</seatunnel.shade.guava.version>
     <seatunnel.shade.janino.version>3.1.12</seatunnel.shade.janino.version>
-    <seatunnel.shade.scala-compiler.version>2.12.15</seatunnel.shade.scala-compiler.version>
+    <seatunnel.shade.scala-compiler.version>2.12</seatunnel.shade.scala-compiler.version>
     <seatunnel.shade.calcite.version>1.38.0</seatunnel.shade.calcite.version>
     <!-- ... other shade modules ... -->
 </properties>
 ```
 
-The effective dependency version is assembled as `${seatunnel.shade.<lib>.version}-${seatunnel.shade.version}` (e.g. `1.38.0-3.0.1`).
+The effective dependency version is assembled as `${seatunnel.shade.<lib>.version}-${seatunnel.shade.version}` (e.g. `1.38.0-3.0.2`).
 
 When a shade module is updated, bump the corresponding `<lib>.version` property. For example, after a partial release upgrading Hazelcast from `5.1.7` to `5.3.5`:
 

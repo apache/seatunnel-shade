@@ -1,0 +1,55 @@
+Apache SeaTunnel Shade 3.0.2 Release Notes
+
+Overview
+--------
+This release updates the shared libraries used by SeaTunnel and adds
+Azure Data Lake Storage Gen2 support to the Hadoop 3 Uber JAR.
+
+Changes since 3.0.1
+-------------------
+- Include the ABFS and ABFSS clients and delegation token providers (#23).
+- Upgrade Hadoop Client and Hadoop AWS together to 3.4.3. S3A uses AWS
+  SDK v2 and shares relocated Jackson and Commons classes with the
+  Hadoop 3 Uber JAR. The application supplies the logging backend (#20).
+- Align Jackson modules with the 2.18.11 BOM (#27).
+- Update Jetty server and servlet to 9.4.58.v20250814 (#22).
+- Upgrade Hazelcast to 5.3.5 and retain the SeaTunnel cluster patches (#24).
+
+Module versions
+---------------
+The table lists library versions. All 14 modules use the 3.0.2 Shade suffix.
+The Scala compiler module bundles 2.12.15 and uses the binary version
+in its artifact coordinate, seatunnel-shade-scala-compiler:2.12-3.0.2.
+
+| Module                         | 3.0.1            | 3.0.2            |
+|--------------------------------|------------------|------------------|
+| seatunnel-shade-hazelcast      | 5.1.7            | 5.3.5            |
+| seatunnel-shade-hadoop3-uber   | 3.1.4            | 3.4.3            |
+| seatunnel-shade-jackson        | 2.15.4           | 2.18.11          |
+| seatunnel-shade-guava          | 27.0-jre         | 27.0-jre         |
+| seatunnel-shade-hadoop-aws     | 3.1.4            | 3.4.3            |
+| seatunnel-shade-arrow          | 15.0.1           | 15.0.1           |
+| seatunnel-shade-hikari         | 4.0.3            | 4.0.3            |
+| seatunnel-shade-thrift-service | 1.0.0            | 1.0.0            |
+| seatunnel-shade-janino         | 3.1.12           | 3.1.12           |
+| seatunnel-shade-scala-compiler | 2.12.15          | 2.12.15          |
+| seatunnel-shade-jetty          | 9.4.56.v20240826 | 9.4.58.v20250814 |
+| seatunnel-shade-commons-lang3  | 3.18.0           | 3.18.0           |
+| seatunnel-shade-calcite        | 1.38.0           | 1.38.0           |
+| seatunnel-shade-jackson-yaml   | 2.15.4           | 2.18.11          |
+
+Migration
+---------
+- Use Java 11 or later for Hazelcast 5.3.5. Upgrade the complete cluster
+  together. Test checkpoint and savepoint recovery before deployment.
+- Set seatunnel.shade.version to 3.0.2 and update each changed library
+  version in the table. Keep Hadoop AWS and Hadoop 3 Uber together.
+- Check S3A credentials providers and SDK dependencies against Hadoop
+  3.4.3. Provide a compatible SLF4J binding and Log4j 1.2 API bridge.
+- Check Jackson's stream read constraints if processing long field names.
+- Refer to the module POMs for dependency details.
+
+Thanks
+------
+Thanks to Goutam Adwant, Dongyeon Lee, AntChen, Daniel, Zhiwei Niu
+and everyone who reviewed and tested these changes.
