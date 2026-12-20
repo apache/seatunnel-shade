@@ -26,6 +26,8 @@ Release and consumer examples below use the published 3.0.1 baseline.
 | `seatunnel-shade-calcite`        | Apache Calcite | 1.38.0 |
 | `seatunnel-shade-jackson-yaml`   | Jackson | 2.15.4 |
 
+The snapshot build of `seatunnel-shade-jetty` uses Jetty 9.4.58.v20250814 (`9.4.58.v20250814-3.0.2-SNAPSHOT`).
+
 ## Build
 
 Builds from `main` use the `3.0.2-SNAPSHOT` shade suffix.
