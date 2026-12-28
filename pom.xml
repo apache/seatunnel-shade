@@ -79,6 +79,9 @@
     <properties>
         <e2e.dependency.skip>true</e2e.dependency.skip>
         <java.version>1.8</java.version>
+        <!-- Keep the reproducible build timestamp in the release year. The ASF parent
+             otherwise supplies 2023, before this project's inception year. -->
+        <project.build.outputTimestamp>2026-12-25T04:40:06Z</project.build.outputTimestamp>
         <spotless.version>2.29.0</spotless.version>
         <junit5.version>5.9.2</junit5.version>
         <skip.spotless>true</skip.spotless>
