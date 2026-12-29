@@ -1,0 +1,10 @@
+
+Components bundled in Jackson Core
+----------------------------------
+
+FastDoubleParser (MIT License) and its third-party components
+    META-INF/FastDoubleParser-LICENSE
+    META-INF/FastDoubleParser-ThirdParty-LICENSE
+
+Schubfach (MIT License)
+    META-INF/Schubfach-LICENSE

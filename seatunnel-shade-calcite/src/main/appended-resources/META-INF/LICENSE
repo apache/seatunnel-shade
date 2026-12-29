@@ -139,3 +139,10 @@ Checker Qual 3.43.0 (MIT License)
 ---------------------------------
 
 See META-INF/LICENSE.txt in this JAR.
+
+Jakarta Transactions API 1.3.3 (EPL-2.0)
+----------------------------------------
+
+The javax.transaction classes are distributed under the Eclipse Public
+License 2.0. See META-INF/licenses/EPL-2.0/LICENSE.
+Source: https://github.com/eclipse-ee4j/jta-api/tree/1.3.3

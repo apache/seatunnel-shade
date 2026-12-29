@@ -23,3 +23,18 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
 LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE,  ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Eclipse Collections and Eclipse Collections API 11.1.0 (EDL-1.0)
+----------------------------------------------------------------
+
+See LICENSE-EDL-1.0.txt in this JAR.
+
+Components bundled in Jackson Core
+----------------------------------
+
+FastDoubleParser (MIT License) and its third-party components
+    META-INF/FastDoubleParser-LICENSE
+    META-INF/FastDoubleParser-ThirdParty-LICENSE
+
+Schubfach (MIT License)
+    META-INF/Schubfach-LICENSE

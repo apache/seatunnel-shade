@@ -236,6 +236,43 @@
                     </execution>
                 </executions>
             </plugin>
+            <!-- Shade applies its filters to both artifacts. Remove the CDDL sources
+                 and their supporting files only from the finished sources JAR. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>exclude-binary-only-sources</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <property name="sources.jar" location="${project.build.directory}/${project.build.finalName}-sources.jar" />
+                                <zip destfile="${sources.jar}.tmp" keepcompression="true">
+                                    <zipfileset src="${sources.jar}">
+                                        <exclude name="com/sun/jersey/**" />
+                                        <exclude name="com/sun/ws/rs/**" />
+                                        <exclude name="javax/xml/bind/**" />
+                                        <exclude name="javax/ws/rs/**" />
+                                        <exclude name="javax/servlet/**" />
+                                        <exclude name="javax/el/**" />
+                                        <exclude name="dtd/jsp*" />
+                                        <exclude name="dtd/web-jsptaglibrary*" />
+                                        <exclude name="META-INF/jersey-module-version" />
+                                        <exclude name="META-INF/taglib.tld" />
+                                        <exclude name="META-INF/licenses/javax.servlet-api-jar/**" />
+                                        <exclude name="META-INF/licenses/CDDL-1.1/**" />
+                                    </zipfileset>
+                                </zip>
+                                <move file="${sources.jar}.tmp" tofile="${sources.jar}" overwrite="true" />
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
