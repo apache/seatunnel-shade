@@ -170,6 +170,15 @@
                             <shadedArtifactAttached>false</shadedArtifactAttached>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <filters>
+                                <!-- dnsjava's opt-in JDK resolver only exists under META-INF/versions/18.
+                                     This JAR is not multi-release. Advertising that provider breaks
+                                     ordinary host lookups on JDK 18+ even with the option disabled. -->
+                                <filter>
+                                    <artifact>dnsjava:dnsjava</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/services/java.net.spi.InetAddressResolverProvider</exclude>
+                                    </excludes>
+                                </filter>
                                 <filter>
                                     <artifact>org.apache.hadoop:hadoop-azure</artifact>
                                     <includes>
