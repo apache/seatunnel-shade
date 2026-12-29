@@ -54,7 +54,7 @@ For Hadoop logging, SeaTunnel supplies its Log4j 2 SLF4J binding and Log4j 1.2 A
 
 ### Third-party licenses in 3.0.2
 
-Each JAR lists its bundled licenses in `META-INF/LICENSE`. The following components are distributed in binary form only. Their source code is available from the linked projects and Maven Central.
+Each JAR lists its bundled licenses in `META-INF/LICENSE`. The following components are distributed in binary form only. Their source code is available from the linked projects or Maven Central.
 
 | Module | Component | License |
 | --- | --- | --- |
@@ -62,6 +62,7 @@ Each JAR lists its bundled licenses in `META-INF/LICENSE`. The following compone
 | Hadoop3 Uber and Jetty | [Servlet API](https://jcp.org/en/jsr/detail?id=340) | CDDL-1.0 |
 | Hadoop3 Uber | [JSP API](https://jcp.org/en/jsr/detail?id=245) and [JAX-RS API](https://jcp.org/en/jsr/detail?id=311) | CDDL-1.0 |
 | Hadoop3 Uber | [Jersey](https://github.com/javaee/jersey-1.x) and [JAXB API](https://github.com/javaee/jaxb-spec) | CDDL-1.1 |
+| Scala Compiler | [Lato](https://www.latofonts.com/) and [Source Code Pro](https://github.com/adobe-fonts/source-code-pro/tree/1.017) fonts | SIL OFL-1.1 |
 | Thrift Service | [Common Annotations API](https://jcp.org/en/jsr/detail?id=250) | CDDL-1.0 |
 
 ### Optional OpenSSL provider for S3A and ABFS
