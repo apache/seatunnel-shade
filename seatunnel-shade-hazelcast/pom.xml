@@ -115,7 +115,11 @@
                         </filter>
                     </filters>
                     <transformers combine.self="override">
-                        <transformer implementation="org.apache.maven.plugins.shade.resource.ApacheNoticeResourceTransformer" />
+                        <transformer implementation="org.apache.maven.plugins.shade.resource.ApacheNoticeResourceTransformer">
+                            <projectName>Apache SeaTunnel Shade</projectName>
+                            <inceptionYear>${project.inceptionYear}</inceptionYear>
+                            <encoding>UTF-8</encoding>
+                        </transformer>
                         <!-- Preserve the embedded JSON-java version despite the shared Maven metadata filter. -->
                         <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
                             <resource>META-INF/maven/org.json/json/pom.properties</resource>
