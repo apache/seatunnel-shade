@@ -38,3 +38,11 @@ FastDoubleParser (MIT License) and its third-party components
 
 Schubfach (MIT License)
     META-INF/Schubfach-LICENSE
+
+Netty internal logging derived from SLF4J (MIT License)
+-------------------------------------------------------
+
+Copyright (c) 2004-2011 QOS.ch
+All rights reserved.
+
+The SLF4J API permission notice and disclaimer above also apply here.

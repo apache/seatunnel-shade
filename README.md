@@ -64,6 +64,20 @@ Each JAR lists its bundled licenses in `META-INF/LICENSE`. The following compone
 | Hadoop3 Uber | [Jersey](https://github.com/javaee/jersey-1.x) and [JAXB API](https://github.com/javaee/jaxb-spec) | CDDL-1.1 |
 | Thrift Service | [Common Annotations API](https://jcp.org/en/jsr/detail?id=250) | CDDL-1.0 |
 
+### Optional OpenSSL provider for S3A and ABFS
+
+The Hadoop AWS and Hadoop3 Uber JARs do not bundle WildFly OpenSSL. Its
+[DirectByteBufferDeallocator](https://github.com/wildfly-security/wildfly-openssl/blob/2.2.5.Final/java/src/main/java/org/wildfly/openssl/util/DirectByteBufferDeallocator.java)
+carries an LGPL-2.1-or-later header. S3A defaults to JSSE. ABFS in `Default`
+mode falls back to JSSE when the OpenSSL provider is absent.
+
+If you set `fs.s3a.ssl.channel.mode` or `fs.azure.ssl.channel.mode` to
+`OpenSSL`, install [WildFly OpenSSL 2.2.5.Final](https://repo.maven.apache.org/maven2/org/wildfly/openssl/wildfly-openssl/2.2.5.Final/)
+on the same runtime classpath as the Hadoop JARs on each node and follow
+the [provider's native library instructions](https://github.com/wildfly-security/wildfly-openssl/tree/2.2.5.Final).
+For Maven applications, add `org.wildfly.openssl:wildfly-openssl:2.2.5.Final`
+with runtime scope.
+
 ### Full release
 
 Deploy all modules from a prepared release checkout. Set both the root POM version and
