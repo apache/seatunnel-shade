@@ -79,6 +79,9 @@
     <properties>
         <e2e.dependency.skip>true</e2e.dependency.skip>
         <java.version>1.8</java.version>
+        <!-- Keep the reproducible build timestamp in the release year. The ASF parent
+             otherwise supplies 2023, before this project's inception year. -->
+        <project.build.outputTimestamp>2026-12-25T04:40:06Z</project.build.outputTimestamp>
         <spotless.version>2.29.0</spotless.version>
         <junit5.version>5.9.2</junit5.version>
         <skip.spotless>true</skip.spotless>
@@ -148,6 +151,30 @@
     <build>
         <pluginManagement>
             <plugins>
+                <!-- In modules with two different dependency sets, keep binary-only
+                     attributions out of the sources JAR. The source plugin reads the
+                     original license from maven-shared-archive-resources. -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-antrun-plugin</artifactId>
+                    <executions>
+                        <execution>
+                            <id>append-binary-licenses</id>
+                            <phase>prepare-package</phase>
+                            <goals>
+                                <goal>run</goal>
+                            </goals>
+                            <configuration>
+                                <target>
+                                    <concat destfile="${project.build.outputDirectory}/META-INF/LICENSE" encoding="UTF-8">
+                                        <file file="${project.build.directory}/maven-shared-archive-resources/META-INF/LICENSE" />
+                                        <file file="${project.basedir}/src/main/binary-resources/META-INF/LICENSE" />
+                                    </concat>
+                                </target>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-shade-plugin</artifactId>

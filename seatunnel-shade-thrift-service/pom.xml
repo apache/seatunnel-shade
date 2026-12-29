@@ -40,6 +40,27 @@
 
     <build>
         <plugins>
+            <!-- libthrift also supplies META-INF/LICENSE.txt. Keep the annotation API license separately. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>unpack-annotation-api-license</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>unpack-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <skip>false</skip>
+                            <includeGroupIds>javax.annotation</includeGroupIds>
+                            <includeArtifactIds>javax.annotation-api</includeArtifactIds>
+                            <includes>META-INF/LICENSE.txt</includes>
+                            <outputDirectory>${project.build.outputDirectory}/META-INF/licenses/javax.annotation-api</outputDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
