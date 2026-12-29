@@ -83,6 +83,11 @@
             <artifactId>hadoop-azure</artifactId>
             <version>${hadoop3.version}</version>
             <exclusions>
+                <!-- The optional provider bundles an LGPL-licensed DirectByteBufferDeallocator. -->
+                <exclusion>
+                    <groupId>org.wildfly.openssl</groupId>
+                    <artifactId>wildfly-openssl</artifactId>
+                </exclusion>
                 <exclusion>
                     <groupId>com.microsoft.azure</groupId>
                     <artifactId>azure-storage</artifactId>
@@ -97,7 +102,58 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <resource>
+                <directory>${project.build.directory}/bundled-licenses</directory>
+            </resource>
+        </resources>
         <plugins>
+            <!-- Keep the original license files even when several dependencies use the same path. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>unpack-bundled-licenses</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>unpack-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <skip>false</skip>
+                            <includeArtifactIds>dnsjava,jetty-client,stax2-api,javax.servlet-api</includeArtifactIds>
+                            <includes>META-INF/LICENSE,META-INF/LICENSE.txt</includes>
+                            <useSubDirectoryPerArtifact>true</useSubDirectoryPerArtifact>
+                            <stripVersion>true</stripVersion>
+                            <outputDirectory>${project.build.directory}/bundled-licenses/META-INF/licenses</outputDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Shade reads the module's sources JAR before dependency sources and attaches the result. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                        <configuration>
+                            <attach>false</attach>
+                            <includes>
+                                <include>META-INF/LICENSE</include>
+                                <include>META-INF/licenses/**</include>
+                            </includes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
@@ -114,6 +170,15 @@
                             <shadedArtifactAttached>false</shadedArtifactAttached>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <filters>
+                                <!-- dnsjava's opt-in JDK resolver only exists under META-INF/versions/18.
+                                     This JAR is not multi-release. Advertising that provider breaks
+                                     ordinary host lookups on JDK 18+ even with the option disabled. -->
+                                <filter>
+                                    <artifact>dnsjava:dnsjava</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/services/java.net.spi.InetAddressResolverProvider</exclude>
+                                    </excludes>
+                                </filter>
                                 <filter>
                                     <artifact>org.apache.hadoop:hadoop-azure</artifact>
                                     <includes>
@@ -181,6 +246,43 @@
                                     <shadedPattern>${seatunnel.shade.package}.hadoop.com.fasterxml.jackson</shadedPattern>
                                 </relocation>
                             </relocations>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Shade applies its filters to both artifacts. Remove the CDDL sources
+                 and their supporting files only from the finished sources JAR. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>exclude-binary-only-sources</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <property name="sources.jar" location="${project.build.directory}/${project.build.finalName}-sources.jar" />
+                                <zip destfile="${sources.jar}.tmp" keepcompression="true">
+                                    <zipfileset src="${sources.jar}">
+                                        <exclude name="com/sun/jersey/**" />
+                                        <exclude name="com/sun/ws/rs/**" />
+                                        <exclude name="javax/xml/bind/**" />
+                                        <exclude name="javax/ws/rs/**" />
+                                        <exclude name="javax/servlet/**" />
+                                        <exclude name="javax/el/**" />
+                                        <exclude name="dtd/jsp*" />
+                                        <exclude name="dtd/web-jsptaglibrary*" />
+                                        <exclude name="META-INF/jersey-module-version" />
+                                        <exclude name="META-INF/taglib.tld" />
+                                        <exclude name="META-INF/licenses/javax.servlet-api-jar/**" />
+                                        <exclude name="META-INF/licenses/CDDL-1.1/**" />
+                                    </zipfileset>
+                                </zip>
+                                <move file="${sources.jar}.tmp" tofile="${sources.jar}" overwrite="true" />
+                            </target>
                         </configuration>
                     </execution>
                 </executions>

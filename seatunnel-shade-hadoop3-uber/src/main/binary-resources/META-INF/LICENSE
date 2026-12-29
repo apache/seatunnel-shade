@@ -1,0 +1,21 @@
+
+Java Servlet API 3.1.0 and JSP API 2.1 including javax.el (CDDL-1.0)
+    META-INF/licenses/javax.servlet-api-jar/META-INF/LICENSE.txt
+    https://repo.maven.apache.org/maven2/javax/servlet/javax.servlet-api/3.1.0/
+    https://repo.maven.apache.org/maven2/javax/servlet/jsp/jsp-api/2.1/
+
+Jersey Client, Core and Servlet 1.19.4 and JAXB API 2.2.11 (CDDL-1.1)
+    META-INF/licenses/CDDL-1.1/LICENSE
+    https://repo.maven.apache.org/maven2/com/sun/jersey/
+    https://repo.maven.apache.org/maven2/javax/xml/bind/jaxb-api/2.2.11/
+
+JAX-RS API 1.1.1 (CDDL-1.0)
+    META-INF/licenses/javax.servlet-api-jar/META-INF/LICENSE.txt
+    https://repo.maven.apache.org/maven2/javax/ws/rs/jsr311-api/1.1.1/
+
+Protocol Buffers in Hadoop Shaded Protobuf 3.25 (BSD-3-Clause)
+    META-INF/licenses-binary/LICENSE.protobuf.txt
+
+FastDoubleParser (MIT License) and its third-party components
+    META-INF/FastDoubleParser-LICENSE
+    META-INF/FastDoubleParser-ThirdParty-LICENSE
